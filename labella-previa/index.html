@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
     <link rel="preload" as="image" href="/assets/labella/grecco.jpg">
-    <link rel="stylesheet" href="/css/labella.css?v=20261127-galeria">
+    <link rel="stylesheet" href="/css/labella.css?v=20261127-mobile">
     <script src="/js/artist-navigation.js?v=20261117" defer></script>
     <script src="/js/photo-gallery.js?v=20261127" defer></script>
   </head>
@@ -34,7 +34,7 @@
   </defs>
 </svg>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<p class="preview-flag" role="note"><svg aria-hidden="true"><use href="#borboleta"/></svg> Prévia exclusiva · ainda não publicada no Cenário DJ</p>
+<p class="preview-flag" role="note"><svg aria-hidden="true"><use href="#borboleta"/></svg> Prévia exclusiva<span class="long"> · ainda não publicada no Cenário DJ</span></p>
 
 <header class="lb-header">
   <div class="lb-header-inner">
@@ -162,6 +162,34 @@
     <span class="made-by">Site por Cenário DJ</span>
   </div>
 </footer>
-<a class="mobile-booking" href="#contato">Contratar LaBella <svg aria-hidden="true"><use href="#seta"/></svg></a>
+<a class="mobile-booking is-hidden" href="#contato">Contratar LaBella <svg aria-hidden="true"><use href="#seta"/></svg></a>
+<script>
+// Botão flutuante: aparece só depois do topo e some quando a seção de contato ou o rodapé estão na tela.
+(() => {
+  const bar = document.querySelector('.mobile-booking');
+  const watched = ['.hero', '#contato', 'footer'].map(s => document.querySelector(s));
+  if (!bar || !('IntersectionObserver' in window)) { bar && bar.classList.remove('is-hidden'); return; }
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    bar.classList.toggle('is-hidden', visible.size > 0);
+  }, { rootMargin: '0px 0px -80px 0px' });
+  watched.forEach(el => el && observer.observe(el));
+})();
+// Visualizador: deslizar o dedo para trocar de foto.
+(() => {
+  const viewer = document.querySelector('.photo-viewer');
+  if (!viewer) return;
+  let x0 = null, y0 = null;
+  viewer.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  viewer.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    viewer.querySelector(`[data-direction="${dx < 0 ? 1 : -1}"]`).click();
+  });
+})();
+</script>
 </body>
 </html>
