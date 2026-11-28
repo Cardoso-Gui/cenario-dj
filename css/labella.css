@@ -147,9 +147,11 @@ footer{padding:34px 0 28px;border-top:1px solid var(--line);background:#050408}
 .back-top{color:#cdbdcd;font-size:14px}
 .footer-bottom{padding-top:20px;font-size:13px;color:#b6a7b6}
 .mobile-booking{display:none}
-.cenario-return{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:24px;border:1px solid #6b3a5f;background:#ff3d9a0d;color:#ffd3e8;font-size:14px;font-weight:600}
+.cenario-return{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:24px;border:1px solid #6b3a5f;background:#ff3d9a0d;color:#ffd3e8;font-size:14px;font-weight:500}
+.cenario-return strong{font-weight:700;color:#fff}
+.cenario-return svg{width:16px;height:16px;transition:transform .2s}
 .cenario-return:hover{background:#ff3d9a1f;border-color:#ff8cc4}
-.lb-mobile-links .mobile-cenario{margin-top:6px;border-top:1px solid var(--line);border-radius:0;color:#ff9ccc}
+.cenario-return:hover svg{transform:translate(2px,-2px)}
 
 @media(max-width:1050px){
   .lb-header-inner{gap:20px}.lb-links a{padding-inline:12px;font-size:14px}
