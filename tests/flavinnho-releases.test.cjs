@@ -44,3 +44,8 @@ test('Lançamentos: home invitation and biography link use the new name',()=>{
  assert.match(fs.readFileSync(projectPath('flavinnho.html'),'utf8'),/id="releases-title">LANÇAMENTOS/);
  assert.match(fs.readFileSync(projectPath('sobre.html'),'utf8'),/Ouça meus lançamentos/);
 });
+test('mixes: pack para DJs aponta para a pasta do Drive e abre em nova aba',()=>{
+ const card=html.match(/<a class="official-channel dj-pack"[\s\S]*?<\/a>/)?.[0];assert.ok(card);
+ assert.match(card,/href="https:\/\/drive.google.com\/drive\/folders\/1PJGdsHAuG9odKQA9pOEj_Jqwz1X2bVm5"/);
+ assert.match(card,/target="_blank" rel="noopener noreferrer"/);assert.match(card,/Pack para DJs/);
+});
