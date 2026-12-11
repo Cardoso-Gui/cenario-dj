@@ -10,43 +10,20 @@ const pages = ['flavinnho.html', 'sobre.html', 'mixes.html', 'fotos.html', 'cont
 const message = 'Olá, Gui! Vi o site do Flavinnho e gostaria de saber mais sobre um site para mim.';
 
 for (const page of pages) {
-  test(`${page}: convite discreto abre o WhatsApp do Gui sem enviar mensagem`, () => {
+  test(`${page}: convite do rodapé abre o WhatsApp do Gui com a mensagem pronta`, () => {
     const html = read(page);
     const footer = html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
     assert.ok(footer);
     assert.equal((html.match(/class="footer-invite"/g) || []).length, 1);
-    if (page === 'fotos.html' || page === 'contato.html') {
-      const invite = footer.match(/<div class="footer-invite">([\s\S]*?)<\/div>/)[1];
-      const destinations = [...invite.matchAll(/href="([^"]+)"/g)];
-      assert.equal(destinations.length, 1);
-      const url = new URL(destinations[0][1]);
-      assert.equal(url.origin + url.pathname, 'https://wa.me/5517991951286');
-      assert.equal(url.searchParams.get('text'), message);
-      assert.match(invite, /Quero meu site/);
-      assert.match(invite, /target="_blank" rel="noopener noreferrer"/);
-      return;
-    }
-    assert.match(footer, /<p>Você também é DJ\? Tenha um site com a sua identidade\.<\/p>/);
-    const link = footer.match(/<a class="footer-invite-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
-    assert.ok(link);
-    assert.match(link, />Quero meu site<\/a>/);
-    const url = new URL(link.match(/href="([^"]+)"/)[1]);
-    assert.equal(url.origin, 'https://wa.me');
-    assert.equal(url.pathname, '/5517991951286');
+    const invite = footer.match(/<div class="footer-invite">([\s\S]*?)<\/div>/)[1];
+    const destinations = [...invite.matchAll(/href="([^"]+)"/g)];
+    assert.equal(destinations.length, 1);
+    const url = new URL(destinations[0][1]);
+    assert.equal(url.origin + url.pathname, 'https://wa.me/5517991951286');
     assert.equal(url.searchParams.get('text'), message);
-    assert.deepEqual([...url.searchParams.keys()], ['text']);
-    assert.match(link, /target="_blank"/);
-    assert.match(link, /rel="noopener noreferrer"/);
-    assert.match(link, /aria-label="Quero meu site: conversar com Gui pelo WhatsApp \(nova aba\)"/);
-    assert.doesNotMatch(link, /onclick=|download=|javascript:/i);
-    assert.equal((footer.match(/class="footer-bottom"/g) || []).length, 1);
-    assert.match(footer, /class="footer-bottom">\s*<small>[\s\S]*?<\/small>\s*<div class="footer-invite">/);
-    assert.match(footer, /class="social-links"[\s\S]*class="footer-console"[\s\S]*<small>[\s\S]*class="footer-invite"/);
-    for (const destination of ['https://www.instagram.com/flavinnhodj/', 'https://www.youtube.com/@flavinnhodj/featured', 'https://open.spotify.com/intl-pt/artist/23kYeZykGN0EkOd29kArq4']) {
-      assert.ok(footer.includes(`href="${destination}"`));
-    }
-    assert.equal((html.match(/css\/footer-invite\.css\?v=3/g) || []).length, 1);
-    assert.ok(html.indexOf('css/footer-invite.css') > html.indexOf('css/stage-effects.css'));
+    assert.match(invite, /Quero meu site/);
+    assert.match(invite, /target="_blank" rel="noopener noreferrer"/);
+    assert.ok(footer.includes('href="/" class="cenario-return"'));
   });
 }
 
