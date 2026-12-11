@@ -1,0 +1,4 @@
+# Regras do Netlify (o GitHub Pages ignora este arquivo).
+# O Netlify prefere flavinnho.html à pasta flavinnho/. Sem esta regra,
+# /flavinnho/ serviria a antiga página de redirecionamento e entraria em loop.
+/flavinnho/  /flavinnho/index.html  200!

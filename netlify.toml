@@ -1,0 +1,9 @@
+# Configuração do Netlify. O site é HTML estático, sem etapa de build.
+[build]
+  publish = "."
+
+# Mantém as URLs exatamente como estão.
+# Sem isso, o Netlify redireciona /flavinnho/ para /flavinnho, que serve o
+# antigo flavinnho.html (página de redirecionamento) e cria um loop.
+[build.processing.html]
+  pretty_urls = false
